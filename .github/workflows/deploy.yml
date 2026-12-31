@@ -1,0 +1,46 @@
+name: Deploy Approved Incident Ownership Model
+
+on:
+  workflow_dispatch: # Manual trigger after approving the model in SageMaker Studio
+    inputs:
+      endpoint_name:
+        description: "SageMaker Endpoint Name"
+        required: true
+        default: "incident-ownership-prod-endpoint"
+      instance_type:
+        description: "Inference Instance Type"
+        required: true
+        default: "ml.m5.large"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install boto3
+        run: pip install boto3
+
+      - name: Configure AWS Credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::<ACCOUNT_ID>:role/GitHubActionsSageMakerDeployRole
+          aws-region: us-east-1  # Update to your SageMaker region
+
+      - name: Deploy Latest Approved Model Package
+        env:
+          MODEL_PACKAGE_GROUP: incident-ownership-lr-group
+          ENDPOINT_NAME: ${{ github.event.inputs.endpoint_name }}
+          INSTANCE_TYPE: ${{ github.event.inputs.instance_type }}
+          SAGEMAKER_ROLE_ARN: arn:aws:iam::<ACCOUNT_ID>:role/SageMakerExecutionRole
+        run: python ci_cd/deploy_endpoint.py

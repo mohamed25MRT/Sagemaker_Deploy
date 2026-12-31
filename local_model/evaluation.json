@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "accuracy": {
+      "value": 1.0
+    },
+    "f1_weighted": {
+      "value": 1.0
+    }
+  }
+}

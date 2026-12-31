@@ -1,0 +1,18 @@
+INC_Number,Short_Desc,Ownership,Status,Comments,Predicted_Ownership
+5F,Pheripheral_Impaired,,,,Cisco
+5G,Upgrade,,,,Desighn
+5H,Call_Drop,,,,Microsoft
+5I,Upgrade,,,,Desighn
+5J,Offline Device,,,,Network
+6A,Upgrade,,,,Desighn
+6B,Pheripheral_Impaired,,,,Cisco
+6C,Offline Device,,,,Network
+6D,Upgrade,,,,Desighn
+6E,Offline Device,,,,Network
+6F,Upgrade,,,,Desighn
+6G,Audio_Drop,,,,Microsoft
+6H,Call_Drop,,,,Microsoft
+6I,Offline Device,,,,Network
+6J,Pheripheral_Impaired,,,,Cisco
+7A,Upgrade,,,,Desighn
+7B,Offline Device,,,,Network
