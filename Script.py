@@ -4,7 +4,6 @@ import os
 import pandas as pd
 import joblib
 import tarfile
-#from sklearn.ensemble import LogisticRegression
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, f1_score
@@ -113,7 +112,7 @@ if __name__ == "__main__":
         test_df.to_csv(preds_path, index=False)
         print(f"\nSaved predictions to {preds_path}")
 
-    # ---------------------------------------------------------
+# ---------------------------------------------------------
 # SageMaker Inference Hooks (for Endpoint Deployment)
 # ---------------------------------------------------------
 def model_fn(model_dir):
